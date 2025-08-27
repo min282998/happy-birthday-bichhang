@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Bích Hằng</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #00ff99;
+      font-family: 'Courier New', monospace;
+      font-size: 3em;
+      text-align: center;
+      text-shadow: 0 0 10px #00ff99, 0 0 20px #00ff99;
+      opacity: 0;
+      animation: fadeInOut 6s linear infinite;
+    }
+    .message:nth-child(2) {
+      animation-delay: 0s;
+    }
+    .message:nth-child(3) {
+      animation-delay: 6s;
+    }
+    .message:nth-child(4) {
+      animation-delay: 12s;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8) rotateX(90deg); }
+      10% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotateX(0deg); }
+      40% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotateX(0deg); }
+      50% { opacity: 0; transform: translate(-50%, -60%) scale(1.2) rotateX(-90deg); }
+      100% { opacity: 0; }
+    }
+    .signature {
+      position: fixed;
+      top: 10px;
+      right: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 18px;
+      font-weight: bold;
+      background: linear-gradient(270deg, red, orange, yellow, green, cyan, blue, violet);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: rgbShift 5s infinite linear;
+      z-index: 2;
+    }
+    @keyframes rgbShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="message">🎉 Bích Hằng 🎉</div>
+  <div class="message">Chúc mừng Sinh nhật tuổi 16</div>
+  <div class="message">Càng ngày càng xinh đẹp 💖</div>
+  <div class="signature">Hải thành (minazure)</div>
+  <script>
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = '01';
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let x = 0; x < columns; x++) {
+      drops[x] = 1;
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0F0';
+      ctx.font = fontSize + 'px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 33);
+  </script>
+</body>
+</html>
